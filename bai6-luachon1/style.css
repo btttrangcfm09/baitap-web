@@ -1,0 +1,220 @@
+/*  */
+body {
+    font-family: sans-serif;
+    line-height: 1.6;
+}
+
+/* Style cho header */
+header {
+    background: #11034d;
+    color: #fff;
+    padding: 10px 0;
+    text-align: center;
+}
+
+/* Style cho menu điều hướng */
+header nav a {
+    color: #fff;
+    margin: 0 15px;
+    text-decoration: none;
+    margin-right: 20px;
+}
+
+/* Style cho danh sách sản phẩm */
+#product-list {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 20px;
+    align-items: stretch;
+    text-align: center;
+}
+
+/* Style cho từng sản phẩm */
+.product-item {
+    flex: 1 1 30%;
+    /* mỗi sản phẩm chiếm ~30% chiều ngang, co giãn linh hoạt */
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 4px;
+    background: #fafafa;
+
+}
+
+/* Style cho tiêu đề sản phẩm */
+.product-item h4 {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Style cho mô tả sản phẩm */
+.product-item p {
+    color: #6a747b;
+}
+
+/* Style cho hình ảnh sản phẩm */
+.product-item img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: 10px;
+    margin: 0 auto 10px
+}
+
+/* Style cho form liên hệ */
+form { 
+    max-width: 400px; 
+    margin: 20px auto; 
+}
+
+/* Style cho thông tin liên hệ */
+#contact-info {
+    max-width: 400px; 
+    margin: 20px auto; 
+}
+
+/* Style cho <input> và <textarea>: thêm padding, margin-bottom để các ô nhập liệu 
+rõ ràng, có viền mờ. */
+#input-form input[type="email"],
+#input-form textarea {
+    max-width: 400px; 
+    margin: 20px auto; 
+    padding: 10px 12px;         /* tạo khoảng trống trong ô nhập */
+    margin-bottom: 15px;        /* tạo khoảng cách giữa các ô */
+    border: 1px solid #ccc;     /* viền mờ nhẹ */
+    box-sizing: border-box;     /* tránh tràn khung */
+    font-size: 15px;
+}
+
+/* Style cho nút gửi (button): màu nền nổi bật, chữ trắng, bo tròn nhẹ các góc */
+#input-form button{
+    background-color: #28a745;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer; 
+}
+
+/* Định dạng cho nút khi hover */
+#input-form button:hover {
+    background-color: #0056b3;
+}
+
+/* Style cho footer */
+footer {
+    padding: 10px 0;
+    font-size: small;
+    background: #11034d;
+    color: #efebeba1;
+    margin-top: 20px;
+    position: relative;
+}
+
+/* Responsive design cho sản phẩm */
+@media (max-width: 600px) {
+    #product-list {
+        flex-direction: column;
+    }
+
+    .product-item {
+        flex: 1 1 100%;
+    }
+
+    nav ul {
+        flex-direction: column;
+        /* menu dọc trên mobile */
+    }
+
+    nav ul li {
+        margin: 5px 0;
+        /* khoảng cách các mục menu dọc */
+    }
+}
+
+.search-container {
+    margin: 20px 0;
+}
+
+#search-input {
+    width: 80%;
+    max-width: 400px;
+    padding: 8px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+#searchBtn, #addProductBtn {
+    background-color: #28a745;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer; 
+}
+
+#searchBtn:hover, #addProductBtn:hover {
+    background-color: #0056b3;
+}
+
+/* Định dạng cho form thêm sản phẩm */
+#addProductForm {
+    border: 1px solid #ccc;
+    margin: 20px 0;
+    background-color: #f9f9f9;
+    max-height: 0; /* Mặc định ẩn form */
+    overflow: hidden; /* Ẩn nội dung khi max-height = 0 */
+    transition: max-height 0.5s ease-out, padding 0.5s ease-out; /* Hiệu ứng mượt mà */
+    padding-top: 0; /* Xóa padding khi ẩn để đẹp hơn */
+    padding-bottom: 0;
+    border-width: 0; /* Ẩn border khi thu gọn */
+}
+
+/* Mở rộng form thêm sản phẩm */
+#addProductForm.open {
+    max-height: 500px; /* Chiều cao tối đa đủ để chứa form. JS sẽ set giá trị chính xác */
+    padding-top: 20px; /* Trả lại padding khi mở */
+    padding-bottom: 20px;
+    border-width: 1px;
+    transition: max-height 0.5s ease-in, padding 0.5s ease-in;
+}
+/* Tiêu đề form thêm sản phẩm */
+#addProductForm h3 {
+    margin-top: 0;
+}
+/* Nhãn cho các trường nhập liệu */
+#addProductForm label {
+    display: block;
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+/* Các trường nhập liệu */
+#addProductForm input, #addProductForm textarea {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box; 
+}
+#addProductForm button {
+    margin-top: 15px;
+    padding: 10px 15px;
+    cursor: pointer;
+    color: white;
+    border: none;
+    border-radius: 4px;
+}
+/* Nút Thêm (type=submit) */
+#addProductForm button[type="submit"] {
+    background-color: #28a745;
+}
+/* Nút Hủy */
+#addProductForm #cancelBtn {
+    background-color: #6c757d;
+    margin-left: 10px;
+}
+/* Định dạng cho thông báo lỗi */
+.error-message {
+    color: red;
+    font-size: 0.9em;
+    margin-top: 10px;
+    min-height: 1em; /* Giữ không gian để layout không bị giật khi lỗi xuất hiện/biến mất */
+}

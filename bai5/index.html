@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>
+        Cửa hàng nông sản sạch online
+    </title>
+    <!-- Meta tags cho SEO -->
+    <meta charset="UTF-8">
+    <meta name="keywords" content="HTML, web">
+    <meta name="author" content="Bui Thu Trang">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- liên kết CSS trong trang HTML  -->
+    <link rel="stylesheet" type="text/css" href="../bai5/style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <h1> Cửa hàng nông sản sạch online </h1>
+        <nav>
+            <a href="#">Trang chủ</a>
+            <a href="#">Giới thiệu</a>
+            <a href="#">Sản phẩm</a>
+            <a href="#">Liên hệ</a>
+        </nav>
+    </header>
+    <!-- Main Content -->
+    <main>
+        <!-- Giới thiệu -->
+        <section>
+            <h2>Chào mừng đến với cửa hàng nông sản sạch online</h2>
+            <p>Chúng tôi cung cấp các sản phẩm nông sản sạch, an toàn và chất lượng cao.</p>
+        </section>
+
+        <!-- Phần tìm kiếm sản phẩm -->
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Tìm kiếm sản phẩm...">
+            <button id="searchBtn">Tìm</button>
+        </div>
+
+        <!-- Nút và Form Thêm sản phẩm -->
+        <button id="addProductBtn">Thêm sản phẩm</button>
+
+        <form id="addProductForm" class="hidden">
+            <h3>Thêm sản phẩm mới</h3>
+            
+            <label for="newName">Tên sản phẩm:</label>
+            <input type="text" id="newName" required>
+            
+            <label for="newPrice">Giá (VND):</label>
+            <input type="number" id="newPrice" required>
+            
+            <label for="newDesc">Mô tả:</label>
+            <textarea id="newDesc" rows="3" required></textarea>
+            
+            <label for="newImage">Link hình ảnh (tùy chọn):</label>
+            <input type="url" id="newImage">
+            
+            <!-- Vùng hiển thị lỗ -->
+            <p id="errorMsg" class="error-message"></p> 
+            
+            <button type="submit">Lưu sản phẩm</button>
+            <button type="button" id="cancelBtn">Hủy</button> <!-- Nút hủy -->
+        </form>
+
+
+        <!-- Giới thiệu sản phẩm nổi bật -->
+        <h3>Sản phẩm nổi bật</h3>
+        <section id="product-list">
+            <!-- Sản phẩm sẽ được thêm vào đây bởi JavaScript -->
+        </section>
+    </main>
+
+    <!-- Thẻ script được nhúng vào cuối trang -->
+    <script src="../bai5/script.js"></script>
+</body>
+
+<footer>
+    <!-- Form liên hệ -->
+    <form action="submit">
+        <div>
+            <h3>Liên hệ với chúng tôi</h3>
+            <p>Hãy để lại email và tin nhắn của bạn, chúng tôi sẽ liên lạc lại sớm nhất có thể!</p>
+        </div>
+        <div id="input-form">
+            <label for="contact">Email: <input type="email" id="email" name="email" placeholder="Email của bạn"
+                    required></label>
+            <br>
+            <label for="message">Tin nhắn:</label>
+            <br>
+            <textarea id="message" name="message" placeholder="Tin nhắn của bạn" required></textarea>
+            <br>
+            <button type="submit">Gửi</button>
+        </div>
+    </form>
+    <!-- Thông tin liên hệ -->
+    <div id="contact-info">
+        <p>Cửa hàng nông sản sạch online</p>
+        <p>Địa chỉ: Đường ABC, thành phố Hà Nội</p>
+        <p>&copy; 2024 Cửa hàng thực phẩm sạch</p>
+    </div>
+
+</footer>
+
+</html>
